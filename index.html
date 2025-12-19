@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="it" ng-app="portfolioApp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio di uno studente di Web & App Development: progetti Angular, UI Bootstrap e componenti riutilizzabili." />
+  <meta property="og:title" content="Portfolio Web & App Developer" />
+  <meta property="og:description" content="Scopri progetti, skill e componenti UI sviluppati con Angular e Bootstrap." />
+  <title>Portfolio | Web & App Developer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body ng-controller="MainController as vm" ng-class="{'bg-dark text-light': vm.darkMode}">
+  <nav class="navbar navbar-expand-lg sticky-top" ng-class="vm.darkMode ? 'navbar-dark bg-dark' : 'navbar-light bg-white shadow-sm'">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">&lt;Sebastiano/Dev.Portfolio&gt;</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Progetti</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contatti</a></li>
+        </ul>
+        <div class="ms-lg-4 form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="darkSwitch" aria-label="Attiva modalità scura" ng-model="vm.darkMode">
+          <label class="form-check-label" for="darkSwitch"><i class="bi bi-moon-stars"></i></label>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+.
+
+
+  <main id="top">
+    <header class="hero container py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="text-accent fw-semibold mb-2">Ciao, sono uno studente di Web & App Development</h1>
+          <p class="display-5 fw-bold lh-tight">In crescita nel mondo dello sviluppo web e app</p>
+          <p class="lead text-secondary" ng-class="{'text-light-50': vm.darkMode}">
+            Nel mio percorso di studio ho iniziato a lavorare con diversi linguaggi come Java, Python e Dart/Flutter, e sto approfondendo lo sviluppo web con Angular e Bootstrap.
+            Ho inoltre cominciato ad avvicinarmi al mondo del Cloud Computing, studiando i servizi base di AWS, con l’obiettivo di comprendere come progettare applicazioni moderne e scalabili.
+            Mi piace imparare attraverso la pratica, sperimentare e crescere progetto dopo progetto.
+          </p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a class="btn btn-accent" href="#projects">Guarda i progetti</a>
+            <a class="btn btn-outline-accent" href="#contact">Contattami</a>
+            <a class="btn btn-outline-secondary d-flex align-items-center gap-2" href="https://example.com/cv.pdf" target="_blank" rel="noreferrer"><i class="bi bi-file-earmark-text"></i> Scarica CV</a>
+          </div>
+          <div class="code-window mt-4 p-3 rounded-3" aria-label="Esempio di codice">
+            <div class="d-flex justify-content-between text-secondary small mb-2">
+              <span>// skills.ts</span><span class="text-accent">{data-binding}</span>
+            </div>
+            <pre class="mb-0 text-monospace">const stack = ['HTML5', 'CSS3','Bootstrap', 'Python', 'Flutter'];
+stack.map(skill =&gt; ` ${skill}`);</pre>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="glass-card p-4">
+            <p class="mb-1 text-accent">Status</p>
+            <h5 class="fw-bold">Disponibile per stage / freelance</h5>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge bg-accent">Frontend</span>
+              <span class="badge bg-accent">UI prototyping</span>
+              <span class="badge bg-accent">Mobile-first</span>
+            </div>
+            <p class="small text-secondary" ng-class="{'text-light-50': vm.darkMode}">
+              In questo portfolio troverai alcuni lavori che ho fatto durante il mio percorso di studio.
+            </p>
+          </div>
+          <div class="row row-cols-2 g-3 mt-2">
+            <div class="col" ng-repeat="metric in vm.metrics">
+              <div class="metric-card p-3 h-100 rounded-4 border">
+                <p class="text-accent small mb-1">{{metric.label}}</p>
+                <h4 class="fw-bold mb-1">{{metric.value}}</h4>
+                <p class="small text-secondary mb-0" ng-class="{'text-light-50': vm.darkMode}">{{metric.detail}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <section id="skills" class="py-5 bg-section" ng-class="{'bg-dark-2': vm.darkMode}">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="section-title">Stack tecnico</h2>
+        <div class="input-group w-auto">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control" placeholder="Filtra skill..." ng-model="vm.skillQuery">
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-3" ng-repeat="skill in vm.filteredSkills()">
+          <div class="skill-card p-3 h-100 rounded-4 border">
+            <div class="d-flex align-items-center mb-2">
+              <i class="bi fs-4 me-2" ng-class="skill.icon"></i>
+              <h6 class="mb-0">{{skill.name}}</h6>
+            </div>
+            <p class="small text-secondary" ng-class="{'text-light-50': vm.darkMode}">{{skill.description}}</p>
+            <div class="progress" style="height: 6px;">
+              <div class="progress-bar bg-accent" role="progressbar" ng-style="{'width': skill.level + '%'}"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-3">
+        <div>
+          <h2 class="section-title mb-0">Progetti recenti</h2>
+          <p class="text-secondary mb-0" ng-class="{'text-light-50': vm.darkMode}">Demo pensate per mostrare componenti Angular e layout Bootstrap.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2 align-items-center">
+          <div class="input-group input-group-sm w-auto">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="text" class="form-control" placeholder="Cerca progetto" ng-model="vm.projectQuery">
+          </div>
+          <button class="btn btn-sm" ng-class="{'btn-accent': vm.activeFilter === 'all', 'btn-outline-accent': vm.activeFilter !== 'all'}" ng-click="vm.setFilter('all')">Tutti</button>
+          <button class="btn btn-sm" ng-repeat="tag in vm.tags" ng-class="{'btn-accent': vm.activeFilter === tag, 'btn-outline-accent': vm.activeFilter !== tag}" ng-click="vm.setFilter(tag)">{{tag}}</button>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6" ng-repeat="project in vm.filteredProjects()">
+          <div class="project-card p-4 h-100 rounded-4 border position-relative">
+            <span class="badge bg-accent position-absolute top-0 end-0 m-3">{{project.tag}}</span>
+            <h5 class="fw-bold">{{project.title}}</h5>
+            <p class="text-secondary" ng-class="{'text-light-50': vm.darkMode}">{{project.description}}</p>
+            <ul class="list-unstyled d-flex flex-wrap gap-2 small">
+              <li ng-repeat="tech in project.tech" class="badge bg-secondary bg-opacity-25 border text-secondary" ng-class="{'text-light-50': vm.darkMode}">{{tech}}</li>
+            </ul>
+            <p class="small text-secondary mb-0" ng-if="project.result" ng-class="{'text-light-50': vm.darkMode}"><i class="bi bi-activity text-accent"></i> {{project.result}}</p>
+            <div class="d-flex gap-3 mt-3">
+              <a class="link-accent" ng-href="{{project.repo}}" target="_blank" rel="noreferrer"><i class="bi bi-github"></i> Repo</a>
+              <a class="link-accent" ng-if="project.demo" ng-href="{{project.demo}}" target="_blank" rel="noreferrer"><i class="bi bi-box-arrow-up-right"></i> Demo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="py-5 bg-section" ng-class="{'bg-dark-2': vm.darkMode}">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">Chi sono</h2>
+          <p class="text-secondary" ng-class="{'text-light-50': vm.darkMode}">
+            Mi concentro su componenti modulari, design system e accessibilità. Studio come rendere il codice leggibile e mantenibile con Angular, TypeScript e Bootstrap.
+          </p>
+          <ul class="list-unstyled text-secondary" ng-class="{'text-light-50': vm.darkMode}">
+            <li class="mb-2"><i class="bi bi-check-circle text-accent"></i> Pattern reattivi e data binding pulito</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-accent"></i> Componenti UI riutilizzabili e responsive</li>
+            <li class="mb-2"><i class="bi bi-check-circle text-accent"></i> Documentazione e microcopy chiare</li>
+          </ul>
+        </div>
+        <div class="col-lg-6">
+          <div class="timeline">
+            <div class="timeline-item" ng-repeat="step in vm.timeline">
+              <div class="dot bg-accent"></div>
+              <div>
+                <h6 class="mb-0">{{step.title}}</h6>
+                <small class="text-secondary" ng-class="{'text-light-50': vm.darkMode}">{{step.period}}</small>
+                <p class="mb-0 text-secondary" ng-class="{'text-light-50': vm.darkMode}">{{step.detail}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="section-title">Contattami</h2>
+          <p class="text-secondary" ng-class="{'text-light-50': vm.darkMode}">Raccontami il tuo progetto o chiedimi una demo dei componenti.</p>
+          <div class="d-flex gap-3">
+            <a class="link-accent" href="mailto:dev@student.dev"><i class="bi bi-envelope"></i> sebasticli@gmail.com</a>
+            <a class="link-accent" href="https://www.linkedin.com" target="_blank" rel="noreferrer"><i class="bi bi-linkedin"></i> LinkedIn</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <form class="card border-0 shadow-sm p-4" ng-class="{'bg-dark': vm.darkMode, 'text-light': vm.darkMode}" name="contactForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Nome</label>
+              <input type="text" class="form-control" ng-class="{'is-invalid': contactForm.name.$touched && contactForm.name.$invalid}" name="name" ng-model="vm.form.name" required>
+              <div class="invalid-feedback">Inserisci il tuo nome.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control" ng-class="{'is-invalid': contactForm.email.$touched && contactForm.email.$invalid}" name="email" ng-model="vm.form.email" required>
+              <div class="invalid-feedback">Inserisci una email valida.</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Messaggio</label>
+              <textarea class="form-control" rows="3" ng-class="{'is-invalid': contactForm.message.$touched && contactForm.message.$invalid}" name="message" ng-model="vm.form.message" required></textarea>
+              <div class="invalid-feedback">Scrivi un messaggio.</div>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" id="privacy" ng-model="vm.form.privacy" required>
+              <label class="form-check-label" for="privacy">Ho letto e accetto la privacy policy.</label>
+            </div>
+            <button type="button" class="btn btn-accent w-100" ng-disabled="contactForm.$invalid" ng-click="vm.submit(contactForm)">Invia</button>
+            <div class="alert alert-success mt-3" role="alert" ng-if="vm.formSuccess">
+              Messaggio inviato. Ti ricontatterò al più presto!
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="py-4 border-top" ng-class="{'border-secondary': vm.darkMode}">
+    <div class="container d-flex flex-wrap gap-2 justify-content-between align-items-center">
+      <span class="small text-secondary" ng-class="{'text-light-50': vm.darkMode}">2025 Sebastiano Ticli</span>
+      <div class="d-flex gap-3">
+        <a class="link-accent" href="#top">Back to top</a>
+        <a class="link-accent" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
